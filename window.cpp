@@ -31,7 +31,7 @@ uniform mat4 uMVP;
 uniform float uTime;
 
 
-// --- Simplex-style hash (cheap, good enough for water) ---
+
 vec2 hash2(vec2 p) {
     p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
     return fract(sin(p) * 43758.5453);
@@ -83,9 +83,9 @@ out vec4 FragColor;
 
 void main() {
     // Color the water by wave height
-    vec3 deep    = vec3(0.01, 0.1, 0.25);
-    vec3 shallow = vec3(0.1,  0.5, 0.6);
-    vec3 crest   = vec3(0.8,  0.9, 1.0);
+    vec3 deep    = vec3(0.03, 0.1, 0.3); // base water color
+    vec3 shallow = vec3(0.1,  0.5, 0.6); 
+    vec3 crest   = vec3(0.8,  0.9, 1.0); // white wave color
 
     float t = clamp(vHeight * 2.0, 0.0, 1.0);
     vec3 color = mix(deep, shallow, t);
@@ -134,6 +134,7 @@ static ui32 buildShaderProgram(void)
 
 int gridN = 64;
 int indexCount = 0;
+
 
 static void initGroundGeometry(int N){
 	std::vector<float> vertices;
@@ -217,6 +218,7 @@ int main(int argc, char* const argv[]){
 
 	bool wireframe = true;
 	bool state = true;
+	// render loop
 	SDL_Event event;
 	while (state){
 		while (SDL_PollEvent(&event)) {
@@ -228,7 +230,7 @@ int main(int argc, char* const argv[]){
         }
 
 		// set bg
-		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+		glClearColor(0.03f, 0.05f, 0.12f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		
 		glUseProgram(shaderProgram);

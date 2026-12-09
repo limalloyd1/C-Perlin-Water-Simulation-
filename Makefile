@@ -10,7 +10,7 @@ SDL_CFLAGS := $(shell sdl2-config --cflags)
 SDL_LIBS := $(shell sdl2-config --libs)
 
 INCLUDES := -I$(GLAD_INC) $(SDL_CFLAGS)
-LIBS := $(SDL_LIBS) -lGL -ldl -lm
+LIBS := $(SDL_LIBS) -lSDL2 -lSDL2_gfx -lGL -ldl -lm
 
 TARGET := PerlinWaterSim
 SRCS := window.cpp $(GLAD_SRC)
